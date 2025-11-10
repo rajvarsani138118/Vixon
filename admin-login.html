@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Vixon Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        .bg-\[\#4A9371\] { background-color: #4A9371; }
+        .focus\:ring-\[\#4A9371\]:focus { --tw-ring-color: #4A9371; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <img src="./assets/images/HomeImg/Logo.png" alt="Vixon Logo" class="h-12 w-auto mx-auto mb-2">
+            <h1 class="text-3xl font-bold text-gray-900">Vixon Admin Panel</h1>
+            <p class="text-gray-500 mt-2">Sign in to manage your website</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-lg shadow-xl border border-gray-200">
+            <h2 class="text-2xl font-semibold mb-6 text-gray-800">Login</h2>
+            
+            <form id="login-form" class="space-y-6">
+                
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700">Username / Email</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        required
+                        class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4A9371] focus:border-[#4A9371] transition"
+                        placeholder="admin@vixon.com"
+                    >
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required
+                        class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4A9371] focus:border-[#4A9371] transition"
+                        placeholder="••••••••"
+                    >
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-[#4A9371] focus:ring-[#4A9371] border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-900">Remember me</label>
+                    </div>
+
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-[#4A9371] hover:text-[#3E7D61]">
+                            Forgot password?
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <button 
+                        type="submit" 
+                        class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-[#4A9371] hover:bg-[#3E7D61] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4A9371] transition duration-150"
+                    >
+                        Sign In
+                    </button>
+                </div>
+                
+                <p id="error-message" class="text-red-600 text-center text-sm font-medium hidden">
+                    Invalid credentials. Please try again.
+                </p>
+
+            </form>
+        </div>
+        
+        <p class="mt-6 text-center text-sm text-gray-500">
+            © 2024 Vixon. All rights reserved.
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+            
+            // --- Simple Client-Side Validation (for demonstration only) ---
+            const correctUsername = 'admin';
+            const correctPassword = 'password123'; // Replace with real security checks later!
+
+            if (username === correctUsername && password === correctPassword) {
+                // Successful Login: Redirect to the main dashboard page
+                window.location.href = 'admin_dashboard.html'; 
+            } else {
+                // Failed Login: Show error message
+                errorMessage.textContent = 'Invalid username or password.';
+                errorMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

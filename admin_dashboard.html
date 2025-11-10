@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        .text-\[\#4A9371\] { color: #4A9371; }
+        .bg-\[\#4A9371\] { background-color: #4A9371; }
+        /* Style for active sidebar state on mobile */
+        .main-content-shifted {
+            margin-left: 16rem; /* 64px = w-64 */
+        }
+        /* ADDED: Enable smooth scrolling for all anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+    
+    <div class="flex min-h-screen">
+
+        <div id="sidebar" class="w-64 bg-gray-800 text-gray-100 flex-shrink-0 z-50 fixed inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+            <div class="p-6 flex items-center">
+                <img src="./assets/images/HomeImg/Logo.png" alt="Vixon Logo" class="h-10 w-auto mr-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">Vixon Admin</h1>
+                    <p class="text-xs text-gray-400">Panel</p>
+                </div>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-2">
+                <a href="#dashboard-section" class="flex items-center px-4 py-3 rounded-md text-gray-300 bg-gray-700 hover:bg-gray-700 hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Dashboard
+                </a>
+                <a href="#products-section" class="flex items-center px-4 py-3 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    Products
+                </a>
+                <a href="#gallery-section" class="flex items-center px-4 py-3 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                    Gallery
+                </a>
+                <a href="#ebrochures-section" class="flex items-center px-4 py-3 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+                    E-Brochures
+                </a>
+                <a href="#messages-section" class="flex items-center px-4 py-3 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/></svg>
+                    Messages
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M12 4h9M2 20h9M2 4h9M2 12h19"/></svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-700">
+                <button id="logout-button" class="w-full text-left flex items-center px-4 py-3 rounded-md text-red-400 hover:bg-gray-700 transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <div id="main-content" class="flex-1 flex flex-col transition-all duration-300 ease-in-out md:ml-64">
+            
+            <header class="bg-white shadow-sm p-4 flex justify-between items-center z-40">
+                <div class="flex items-center">
+                    <button id="sidebar-toggle" class="text-gray-500 hover:text-gray-700 focus:outline-none md:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                    <h2 class="text-xl font-semibold text-gray-800 ml-4">Dashboard Overview</h2>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search..." class="bg-gray-200 rounded-md py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-[#4A9371] transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 absolute top-3 left-3" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <button class="bg-[#4A9371] text-white rounded-full h-10 w-10 flex items-center justify-center text-sm font-medium">A</button>
+                </div>
+            </header>
+
+            <main class="flex-1 p-6">
+
+                <div id="dashboard-section" class="mb-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Dashboard</h3>
+                        <a href="#" class="text-sm text-blue-500 hover:underline">View More</a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-sm uppercase text-gray-500 mb-2">Total Products</h4>
+                            <p class="text-3xl font-bold text-gray-900">120</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-sm uppercase text-gray-500 mb-2">Gallery Images</h4>
+                            <p class="text-3xl font-bold text-gray-900">450</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-sm uppercase text-gray-500 mb-2">Brochure Downloads</h4>
+                            <p class="text-3xl font-bold text-gray-900">300</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-sm uppercase text-gray-500 mb-2">Contact Messages</h4>
+                            <p class="text-3xl font-bold text-gray-900">25</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Product Sales Trend</h3>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <canvas id="salesChart" class="w-full h-96"></canvas>
+                    </div>
+                </div>
+                <div class="mb-10">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Recent Activity</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg shadow-md p-6 flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#4A9371] mr-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-1">New Product Uploaded</h4>
+                                <p class="text-sm text-gray-600">Modern Black Tile</p>
+                                <p class="text-xs text-gray-500 mt-2">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6 flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#4A9371] mr-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4m0 8h.01M12 12V4a8 8 0 00-8 8"/></svg>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-1">Gallery Updated</h4>
+                                <p class="text-sm text-gray-600">New images for Nero Marquina collection.</p>
+                                <p class="text-xs text-gray-500 mt-2">1 day ago</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6 flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#4A9371] mr-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5V12a9 9 0 11-8-8.94"/><path d="M17 11L12 6"/></svg>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-1">Contact Message</h4>
+                                <p class="text-sm text-gray-600">Inquiry from a new client.</p>
+                                <p class="text-xs text-gray-500 mt-2">3 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="products-section" class="mb-10 pt-4"> <h3 class="text-2xl font-bold text-gray-800 mb-6">Manage Products</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="relative h-40 bg-gray-200">
+                                <img class="object-cover w-full h-40" src="assets/images/HomeImg/black.jpg" alt="">
+                                <span class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">Active</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-semibold text-gray-800">Modern Black Tile</h4>
+                                <p class="text-sm text-gray-500">800x600 mm</p>
+                                <div class="mt-4 flex space-x-2">
+                                    <button class="flex-1 bg-blue-500 text-white text-sm py-2 rounded hover:bg-blue-600 transition">Edit</button>
+                                    <button class="flex-1 bg-red-500 text-white text-sm py-2 rounded hover:bg-red-600 transition">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Upload New Product</h3>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <form action="#" method="POST" class="space-y-4">
+                            <div>
+                                <label for="product-name" class="block text-sm font-medium text-gray-700">Product Name</label>
+                                <input type="text" id="product-name" name="product-name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-[#4A9371] focus:border-[#4A9371]">
+                            </div>
+                            <div>
+                                <label for="category" class="block text-sm font-medium text-gray-700">Category</label>
+                                <select id="category" name="category" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-[#4A9371] focus:border-[#4A9371]">
+                                    <option>800x600 mm</option>
+                                    <option>600x600 mm</option>
+                                    <option>Custom Sizes</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="product-image" class="block text-sm font-medium text-gray-700">Product Image</label>
+                                <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                                    <div class="space-y-1 text-center">
+                                        <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                            <path d="M28 8H12a4 4 0 00-4 4v20m32-4V12a4 4 0 00-4-4H9a4 4 0 00-3.328 1.638M40 20L24 36 16 28" />
+                                        </svg>
+                                        <div class="flex text-sm text-gray-600">
+                                            <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-[#4A9371] hover:text-[#3E7D61] focus-within:outline-none">
+                                                <span>Upload a file</span>
+                                                <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                                            </label>
+                                            <p class="pl-1">or drag and drop</p>
+                                        </div>
+                                        <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-4">
+                                <button type="submit" class="w-full bg-[#4A9371] text-white py-3 px-4 rounded-md font-semibold hover:bg-[#3E7D61] transition-colors duration-200">
+                                    Save Product
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div id="gallery-section" class="mb-10 pt-4"> <h3 class="text-2xl font-bold text-gray-800 mb-6">Gallery</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg shadow-md p-4">
+                            <div class="h-40 bg-gray-200 rounded-md mb-3"><img class="object-cover w-full h-40" src="assets/images/AboutImg/fllor (1) (1).jpg" alt=""></div>
+                            <p class="text-sm text-gray-500 mb-2">Image 1</p>
+                            <button class="text-sm text-red-500 hover:text-red-700 transition">Delete</button>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-4">
+                            <div class="h-40 bg-gray-200 rounded-md mb-3"><img class="object-cover w-full h-40" src="assets/images/AboutImg/fllor (2) (1).jpg" alt=""></div>
+                            <p class="text-sm text-gray-500 mb-2">Image 2</p>
+                            <button class="text-sm text-red-500 hover:text-red-700 transition">Delete</button>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-4">
+                            <div class="h-40 bg-gray-200 rounded-md mb-3"><img class="object-cover w-full h-40" src="assets/images/AboutImg/fllor (3) (1).jpg" alt=""></div>
+                            <p class="text-sm text-gray-500 mb-2">Image 3</p>
+                            <button class="text-sm text-red-500 hover:text-red-700 transition">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="ebrochures-section" class="mb-10 pt-4"> <h3 class="text-2xl font-bold text-gray-800 mb-6">E-Brochure Upload</h3>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h4 class="text-lg font-semibold text-gray-800">Current Brochure</h4>
+                                <p class="text-sm text-gray-500">vixon-brochure-2025.pdf</p>
+                            </div>
+                            <button class="bg-blue-500 text-white py-2 px-4 rounded-md font-medium hover:bg-blue-600 transition">Update Brochure</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="messages-section" class="pt-4"> <h3 class="text-2xl font-bold text-gray-800 mb-6">Customer Inquiries</h3>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <ul class="divide-y divide-gray-200">
+                            <li class="py-4 flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <div class="bg-gray-200 rounded-full h-10 w-10 flex items-center justify-center mr-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-800" data-name="John Doe">John Doe</h4>
+                                        <p class="text-sm text-gray-500" data-email="john.doe@example.com">john.doe@example.com</p>
+                                    </div>
+                                </div>
+                                <button class="view-message-btn bg-gray-200 text-gray-800 py-2 px-4 rounded-md text-sm font-medium hover:bg-gray-300 transition" 
+                                        data-name="John Doe" 
+                                        data-email="john.doe@example.com"
+                                        data-message="Hello, I am interested in ordering 500 square meters of the Modern Black Tile. Could you please provide a bulk pricing sheet and delivery options to London? Urgent reply requested.">
+                                    View Message
+                                </button>
+                            </li>
+                            <li class="py-4 flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <div class="bg-gray-200 rounded-full h-10 w-10 flex items-center justify-center mr-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-800" data-name="Jane Smith">Jane Smith</h4>
+                                        <p class="text-sm text-gray-500" data-email="jane.smith@email.com">jane.smith@email.com</p>
+                                    </div>
+                                </div>
+                                <button class="view-message-btn bg-gray-200 text-gray-800 py-2 px-4 rounded-md text-sm font-medium hover:bg-gray-300 transition"
+                                        data-name="Jane Smith" 
+                                        data-email="jane.smith@email.com"
+                                        data-message="I downloaded the new E-Brochure (vixon-brochure-2025.pdf) but the images for the Custom Sizes section are not loading. Can you fix this or send a direct link to the full PDF?">
+                                    View Message
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                </main>
+            
+        </div>
+        
+    </div>
+
+    <div id="message-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg overflow-hidden transform transition-all sm:align-middle">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">Customer Inquiry</h3>
+                        <div class="mt-2 text-sm text-gray-600 space-y-2 border-b pb-3 mb-3">
+                            <p>From: <span id="modal-name" class="font-semibold text-gray-800"></span></p>
+                            <p>Email: <span id="modal-email" class="font-semibold text-gray-800"></span></p>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm font-medium text-gray-700">Message:</p>
+                            <p class="text-gray-900 whitespace-pre-wrap" id="modal-message"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                <button type="button" id="close-modal-btn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#4A9371] text-base font-medium text-white hover:bg-[#3E7D61] focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const mainContent = document.getElementById('main-content');
+        const messageModal = document.getElementById('message-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const viewMessageBtns = document.querySelectorAll('.view-message-btn');
+        const logoutButton = document.getElementById('logout-button'); // NEW: Get the logout button
+
+        // --- 1. Sidebar/Responsiveness Logic ---
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            if (window.innerWidth >= 768) {
+                 mainContent.classList.toggle('md:ml-64');
+                 mainContent.classList.toggle('md:ml-0');
+            }
+        });
+
+        // Hide sidebar on click outside on mobile (existing logic)
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 768 && !sidebar.contains(e.target) && !sidebarToggle.contains(e.target) && !messageModal.contains(e.target)) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+        
+        // --- 2. Chart.js Configuration (from previous step) ---
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        const salesChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Units Sold (Last 6 Months)',
+                    data: [15, 25, 40, 35, 50, 65], // Example Data
+                    borderColor: '#4A9371', // Your custom green color
+                    backgroundColor: 'rgba(74, 147, 113, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                    }
+                }
+            }
+        });
+
+        // --- 3. Modal Logic ---
+        viewMessageBtns.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const name = e.currentTarget.getAttribute('data-name');
+                const email = e.currentTarget.getAttribute('data-email');
+                const message = e.currentTarget.getAttribute('data-message');
+
+                document.getElementById('modal-name').textContent = name;
+                document.getElementById('modal-email').textContent = email;
+                document.getElementById('modal-message').textContent = message;
+                
+                messageModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            });
+        });
+
+        const closeModal = () => {
+            messageModal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        closeModalBtn.addEventListener('click', closeModal);
+
+        messageModal.addEventListener('click', (e) => {
+            if (e.target === messageModal) {
+                closeModal();
+            }
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !messageModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+        
+        // --- 4. LOGOUT FUNCTIONALITY (NEW) ---
+        logoutButton.addEventListener('click', (e) => {
+            e.preventDefault(); // Stop the button's default action (if any)
+            
+            // In a real application, you would:
+            // 1. Send an AJAX request to the server to destroy the session/token.
+            // 2. Clear any local storage or cookies related to the session.
+            
+            // For this static HTML demo, we simply redirect to the login page:
+            alert('Logging out...'); // Optional: Give the user feedback
+            window.location.href = 'admin-login.html';
+        });
+
+    </script>
+</body>
+</html>
+</body>
+</html>

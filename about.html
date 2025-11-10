@@ -1,0 +1,1091 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Vixon International</title>
+    <link href="./output.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* General styles */
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+
+        .Dimg {
+            background-image: url('./assets/images/HomeImg/black.jpg');
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .Dimg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .Dimg>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Custom animations for this page */
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes growLine {
+            0% {
+                width: 0;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        @keyframes blob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+        }
+        
+        .animate-spin-slow {
+            animation: spin-slow 15s linear infinite;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 1s ease-out 0.3s forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 1s ease-out 0.5s forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+        .animate-grow-line {
+            animation: growLine 3s ease-in-out forwards;
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animate-on-scroll {
+            transition: all 1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+        
+        .animate-on-scroll.opacity-0 {
+            opacity: 0;
+        }
+
+        .animate-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(-25%);
+                animation-timing-function: cubic-bezier(0.8,0,1,1);
+            }
+            50% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0,0,0.2,1);
+            }
+        }
+        
+        /* Color fix from previous conversation */
+        .text-\[\#4A9371\] { color: #4A9371; }
+        .bg-\[\#4A9371\] { background-color: #4A9371; }
+        .border-\[\#4A9371\] { border-color: #4A9371; }
+        .hover\:bg-\[\#4A9371\]\:hover { background-color: #4A9371; }
+        .hover\:border-\[\#4A9371\]\:hover { border-color: #4A9371; }
+        .hover\:text-\[\#4A9371\]\:hover { color: #4A9371; }
+        
+        /* Styles to hide Google Translate's banner and popups */
+        .goog-te-banner-frame,
+        .skiptranslate,
+        .goog-tooltip, 
+        .goog-tooltip:hover,
+        #goog-gt-tt,
+        .goog-te-balloon-frame {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        
+        body {
+            top: 0 !important;
+            position: static !important;
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2 transform hover:scale-105 transition-transform duration-300">
+                <a href="index.html"><img src="./assets/images/HomeImg/Logo.png" alt="tiles Logo" class="h-12 w-auto"
+                    onerror="this.src='https://via.placeholder.com/150x50?text=tiles+Logo'" /></a>
+            </div>
+            <nav class="hidden md:flex space-x-14">
+                <a href="index.html" class="text-lg font-medium relative group transition-colors duration-300">Home
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-300 bg-[#4A9371]"></span>
+                </a>
+                <a href="about.html" class="text-lg font-medium relative group transition-colors duration-300">About
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-300 bg-[#4A9371]"></span>
+                </a>
+                <a href="product.html" class="text-lg font-medium relative group transition-colors duration-300">Product
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-300 bg-[#4A9371]"></span>
+                </a>
+                <a href="gallery.html" class="text-lg font-medium relative group transition-colors duration-300">Gallery
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-300 bg-[#4A9371]"></span>
+                </a>
+                <a href="e-brochure.html" class="text-lg font-medium relative group transition-colors duration-300">E-Brochure
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-300 bg-[#4A9371]"></span>
+                </a>
+                <a href="contact.html" class="text-lg font-medium relative group transition-colors duration-300">Contact
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-300 bg-[#4A9371]"></span>
+                </a>
+            </nav>
+            <div class="hidden md:block">
+                <button id="lang-select-btn-desktop" class="rounded-full font-semibold transform hover:scale-105 transition-all duration-300 shadow-md bg-white text-[#4A9371] hover:bg-gray-100">
+                    <span class="flex items-center gap-3 px-6 py-2">Select <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span>
+                </button>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-8 h-8 transform rotate-0 transition-transform duration-300 text-white">
+                    <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+                </svg>
+                <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-8 h-8 transform rotate-180 transition-transform duration-300 hidden text-white">
+                    <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full md:hidden transform transition-transform duration-500 ease-in-out -translate-x-full z-40">
+            <div class="absolute inset-0 bg-black/50" onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full');"></div>
+            <div class="relative h-full w-4/5 max-w-sm flex flex-col bg-black shadow-2xl transform transition-transform duration-500">
+                <div class="flex items-center justify-between p-6 border-b border-gray-200 border-opacity-20">
+                    <div class="flex items-center space-x-2">
+                        <a href="index.html"><img src="./assets/images/HomeImg/Logo.png" alt="tiles Logo" class="h-10 w-auto" onerror="this.src='https://via.placeholder.com/150x50?text=tiles+Logo'" /></a>
+                    </div>
+                    <button onclick="document.getElementById('mobile-menu').classList.add('-translate-x-full');">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-6 h-6 text-white">
+                            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex flex-col flex-1 overflow-y-auto py-8 px-6">
+                    <div class="space-y-6">
+                        <a href="index.html" class="block text-xl font-medium transition-colors duration-300 border-b border-gray-700 border-opacity-20 pb-2 text-white hover:text-[#4A9371]">Home</a>
+                        <a href="about.html" class="block text-xl font-medium transition-colors duration-300 border-b border-gray-700 border-opacity-20 pb-2 text-white hover:text-[#4A9371]">About</a>
+                        <a href="product.html" class="block text-xl font-medium transition-colors duration-300 border-b border-gray-700 border-opacity-20 pb-2 text-white hover:text-[#4A9371]">Product</a>
+                        <a href="gallery.html" class="block text-xl font-medium transition-colors duration-300 border-b border-gray-700 border-opacity-20 pb-2 text-white hover:text-[#4A9371]">Gallery</a>
+                        <a href="e-brochure.html" class="block text-xl font-medium transition-colors duration-300 border-b border-gray-700 border-opacity-20 pb-2 text-white hover:text-[#4A9371]">E-Brochure</a>
+                        <a href="contact.html" class="block text-xl font-medium transition-colors duration-300 border-b border-gray-700 border-opacity-20 pb-2 text-white hover:text-[#4A9371]">Contact</a>
+                    </div>
+                    <div class="p-6 border-t border-gray-700 border-opacity-20 mt-auto">
+                        <button id="lang-select-btn-mobile" class="w-full py-3 rounded-full font-semibold text-center transform hover:scale-105 transition-all duration-300 bg-[#4A9371] text-white hover:bg-[#4A9371]/90">
+                            <span class="flex items-center justify-center gap-3">Select <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <div class="relative w-full h-64 md:h-120 overflow-hidden" id="page-header-about">
+        <div class="absolute inset-0 bg-black">
+            <div id="page-header-bg" class="absolute inset-0 bg-cover bg-center opacity-60" style="background-image: url('./assets/images/HomeImg/slide1.jpg');"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black to-transparent opacity-60"></div>
+        </div>
+        <div id="particle-container" class="absolute inset-0"></div>
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.2)_0%,_transparent_70%)]"></div>
+        <div class="relative h-full container mx-auto px-6 flex flex-col justify-center items-center">
+            <h1 id="page-header-title" class="text-4xl md:text-6xl font-bold text-white mb-4 transform transition-all duration-1000 translate-y-10 opacity-0" style="text-shadow: 2px 4px 8px rgba(0,0,0,0.6); font-family: serif;">
+                About
+            </h1>
+            <div id="page-header-breadcrumbs" class="flex z-10 items-center text-lg text-white/80 transform transition-all duration-1000 delay-300 translate-y-10 opacity-0">
+                <a href="index.html" class="hover:text-white transition-colors duration-300 font-light">Home</a>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mx-2 opacity-70"><path d="m9 18 6-6-6-6"/></svg>
+                <span class="font-medium">About</span>
+            </div>
+            <div class="relative mt-6 w-24">
+                <div class="absolute h-0.5 bg-white/30 w-full"></div>
+                <div id="page-header-line" class="absolute h-0.5 bg-white w-0 transition-all duration-1500 delay-500"></div>
+            </div>
+        </div>
+        <div id="page-header-overlay" class="absolute inset-0 bg-gradient-to-b from-transparent to-black/50 transition-opacity duration-1000 opacity-0"></div>
+    </div>
+
+    <section class="py-20 bg-gray-100 overflow-hidden relative" id="company-profile">
+        <div class="absolute inset-0 grid grid-cols-10 grid-rows-6 opacity-10">
+            <div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col justify-center items-center mx-auto mb-12">
+                <div data-aos="fade-up" class="inline-flex items-center justify-center mb-4">
+                    <div class="h-px w-8 bg-emerald-500"></div>
+                    <span class="uppercase tracking-wider text-xs font-bold text-emerald-700 mx-3 inline-block">COMPENY</span>
+                    <div class="h-px w-8 bg-emerald-500"></div>
+                </div>
+                <h2 data-aos="fade-up" class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 transition-all duration-1000 transform">
+                    Vixon International
+                </h2>
+                <div data-aos="fade-up" class="w-24 h-1 bg-[#4A9371] rounded mx-auto"></div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" id="company-info" class="space-y-8 transform transition-all duration-1000 delay-300 opacity-0 -translate-x-10">
+                    <div class="prose prose-lg max-w-none px-5">
+                        <p class="text-md font-semibold text-gray-700 leading-relaxed">
+                            Vixon International is a global leader in premium tiles, granite, and natural stone solutions. For over 25 years, we've been transforming spaces with nature's finest materials, combining traditional craftsmanship with innovative technology to deliver unparalleled quality.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="bg-white flex flex-col justify-center items-center p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                                </div>
+                                <span class="text-gray-600 font-medium">Founded</span>
+                            </div>
+                            <div class="text-lg font-bold text-gray-800">1995</div>
+                        </div>
+                        <div class="bg-white flex flex-col justify-center items-center p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <span class="text-gray-600 font-medium">Global Presence</span>
+                            </div>
+                            <div class="text-lg font-bold text-gray-800">37 countries worldwide</div>
+                        </div>
+                        <div class="bg-white flex flex-col justify-center items-center p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                                </div>
+                                <span class="text-gray-600 font-medium">Specialists</span>
+                            </div>
+                            <div class="text-lg font-bold text-gray-800">250+ stone specialists</div>
+                        </div>
+                        <div class="bg-white flex flex-col justify-center items-center p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center mb-2">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                                </div>
+                                <span class="text-gray-600 font-medium">Projects</span>
+                            </div>
+                            <div class="text-lg font-bold text-gray-800">10,000+ completed projects</div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <button class="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-medium text-white bg-green-700 rounded-lg overflow-hidden transition-all duration-300 hover:bg-green-800">
+                            <span class="relative z-10">Contact Our Specialists</span>
+                            <span class="absolute inset-0 bg-gradient-to-r from-green-600 to-green-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+                            <span class="absolute top-full left-0 w-full h-full bg-white/20 group-hover:top-0 transition-all duration-500"></span>
+                        </button>
+                    </div>
+                </div>
+                <div data-aos="fade-left" id="company-profile-gallery" class="transform transition-all duration-1000 delay-500 opacity-0 translate-x-10">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-white p-2 h-96">
+                        <div class="relative h-full overflow-hidden rounded-xl">
+                            <div class="absolute inset-0 transition-all duration-1000 ease-in-out opacity-100 translate-x-0 scale-100">
+                                <img src="./assets/images/HomeImg/g1.jpg" alt="Modern kitchen with tiles countertops" class="w-full h-full object-cover" />
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                                    <p class="font-medium">Premium tiles kitchen installation</p>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-4 right-4 flex space-x-2">
+                                <button class="w-3 h-3 rounded-full transition-all bg-white scale-125" aria-label="View image 1"></button>
+                                <button class="w-3 h-3 rounded-full transition-all bg-white/50 hover:bg-white/80" aria-label="View image 2"></button>
+                                <button class="w-3 h-3 rounded-full transition-all bg-white/50 hover:bg-white/80" aria-label="View image 3"></button>
+                                <button class="w-3 h-3 rounded-full transition-all bg-white/50 hover:bg-white/80" aria-label="View image 4"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gray-50 Dimg py-10" id="company-timeline">
+        <div class="container mx-auto px-6">
+            <div class="inline-flex items-center w-full justify-center mb-4 mt-10" data-aos="fade-up">
+                <div class="h-px w-8 bg-emerald-500"></div>
+                <span class="uppercase tracking-wider text-xs font-bold text-[#4A9371] mx-3 inline-block">STORY</span>
+                <div class="h-px w-8 bg-emerald-500"></div>
+            </div>
+            <h2 class="text-4xl md:text-5xl text-center text-gray-300 font-bold mb-6 transition-all duration-1000 transform" data-aos="fade-up">
+                Our Journey
+            </h2>
+            <div class="w-24 h-1 bg-[#4A9371] rounded mx-auto mb-10" data-aos="fade-up"></div>
+            <div class="relative">
+                <div class="absolute top-0 left-1/2 w-1 h-full bg-green-200 transform -translate-x-1/2" data-aos="fade-right"></div>
+                <div class="relative" id="timeline-events">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative bg-gray-100 py-24 overflow-hidden" id="about-us-section">
+        <div class="absolute inset-0 grid grid-cols-10 grid-rows-6 opacity-10">
+            <div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div data-aos="fade-up" class="inline-flex items-center justify-center mb-4">
+                    <div class="h-px w-8 bg-emerald-500"></div>
+                    <span class="uppercase tracking-wider text-xs font-bold text-emerald-700 mx-3 inline-block">COLORS</span>
+                    <div class="h-px w-8 bg-emerald-500"></div>
+                </div>
+                <h1 data-aos="fade-up" class="text-5xl font-bold mb-6 text-gray-900">
+                    Choose The Perfect Color To Match Your Choice
+                </h1>
+                <div data-aos="fade-up" class="w-24 h-1 bg-[#4A9371] rounded mx-auto"></div>
+                <p data-aos="fade-up" class="text-gray-700 text-lg leading-relaxed mt-6">
+                    Whether you prefer the rich, dark hues of granite for a bold statement or the subtle beauty of tiles for a timeless appeal, our expertly crafted stone products bring sophistication and strength to any setting. Choose the perfect stone and transform your interiors with the luxury and natural charm of Vixon International.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mb-16" id="about-us-features">
+                </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gradient-to-b Dimg overflow-hidden" id="mission-vision-quality">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center relative z-10 mb-16">
+                <div data-aos="fade-up" class="inline-flex items-center justify-center mb-4">
+                    <div class="h-px w-8 bg-emerald-500"></div>
+                    <span class="uppercase tracking-wider text-xs font-bold text-emerald-700 mx-3 inline-block">CORE VALUE</span>
+                    <div class="h-px w-8 bg-emerald-500"></div>
+                </div>
+                <h2 data-aos="fade-up" class="text-5xl font-bold text-white mb-4 relative">
+                    Our Core Values
+                </h2>
+                <div data-aos="fade-up" class="w-24 h-1 bg-[#4A9371] rounded mx-auto"></div>
+                <p data-aos="fade-up" class="text-xl text-gray-400 max-w-3xl mx-auto mt-5">
+                    Delivering exceptional quality with unwavering integrity since 1995
+                </p>
+            </div>
+            <div data-aos="fade-up" class="flex justify-center mb-12 relative z-10">
+                <div class="inline-flex bg-gray-100 p-1 rounded-full shadow-inner">
+                    <button data-section="mission" class="tab-btn px-8 py-3 rounded-full font-medium transition-all duration-300 bg-white/80 backdrop-blur-3xl text-gray-800 shadow-md">Mission</button>
+                    <button data-section="vision" class="tab-btn px-8 py-3 rounded-full font-medium transition-all duration-300 bg-transparent text-gray-500 hover:text-gray-700">Vision</button>
+                    <button data-section="quality" class="tab-btn px-8 py-3 rounded-full font-medium transition-all duration-300 bg-transparent text-gray-500 hover:text-gray-700">Quality</button>
+                </div>
+            </div>
+            <div data-aos="fade-up" id="mission-content" class="relative z-10 p-8 bg-white/70 backdrop-blur-2xl rounded-3xl shadow-xl">
+                </div>
+            <div data-aos="fade-up" id="quality-features" class="mt-20 grid md:grid-cols-4 gap-6">
+                </div>
+        </div>
+    </section>
+
+    <div class="max-w-full bg-gray-100 mx-auto px-4 py-16 font-sans relative">
+        <div class="absolute inset-0 grid grid-cols-10 grid-rows-6 opacity-10">
+            <div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div><div class="border border-[#4A9371]"></div>
+        </div>
+        <div id="flooring-header" class="transition-all fle flex-col justify-center items-center duration-1000 transform translate-y-10 opacity-0">
+            <div data-aos="fade-up" class="inline-flex w-full items-center justify-center mb-4">
+                <div class="h-px w-8 bg-emerald-500"></div>
+                <span class="uppercase tracking-wider text-xs font-bold text-emerald-700 mx-3 inline-block">WHAT WE OFFER</span>
+                <div class="h-px w-8 bg-emerald-500"></div>
+            </div>
+            <h1 data-aos="fade-up" class="text-5xl text-center font-bold mb-6 text-gray-900">
+                Growing With Passion
+            </h1>
+            <div data-aos="fade-up" class="w-24 h-1 bg-[#4A9371] mb-5 rounded mx-auto"></div>
+            <p data-aos="fade-up" class="text-gray-600 max-w-3xl mx-auto text-center mb-10">
+                At Vixon International, we take pride in offering a diverse range of high-quality tiles and flooring solutions designed to elevate any space. With a commitment to excellence and craftsmanship, we provide premium materials that combine durability, aesthetics, and functionality.
+            </p>
+        </div>
+        <div class="grid md:grid-cols-7 w-[90%] mx-auto gap-8 mb-16">
+            <div data-aos="fade-right" id="product-nav" class="md:col-span-2 flex flex-col">
+                </div>
+            <div data-aos="fade-left" id="product-preview" class="md:col-span-5 overflow-hidden rounded-xl shadow-lg">
+                </div>
+        </div>
+        <div data-aos="fade-up" id="flooring-cta" class="text-center transition-all duration-1000 delay-500 transform translate-y-10 opacity-0">
+            <p class="text-gray-700 mb-8 max-w-3xl mx-auto">
+                Whether you're looking for contemporary designs, classic elegance, or industrial durability,
+                <span class="font-bold"> Vixon International</span> delivers superior flooring solutions tailored to your needs.
+                Transform your space with the finest materials and expert craftsmanship.
+            </p>
+            <button class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center mx-auto group">
+                <span>VIEW MORE</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-2 transform group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <footer class="Dimg text-white opacity-100 transition-opacity duration-1000">
+        <div class="mx-auto px-6 pt-10 pb-6">
+            <div class="flex flex-wrap justify-between">
+                <div class="w-full md:w-1/4 mb-10 md:mb-0 transform transition-transform duration-500 hover:translate-y-1 md:px-10">
+                    <div class='bg-white/50 w-[70%] backdrop-blur-3xl rounded-2xl p-2'>
+                        <a href="index.html"><img src="./assets/images/HomeImg/Logo.png" alt="" /></a>
+                    </div>
+                    <p class="text-gray-300 my-6">Crafting exceptional experiences that blend sophistication with innovation.</p>
+                </div>
+                <div class="w-full md:w-1/4 mb-10 md:mb-0 md:ps-20">
+                    <h3 class="font-semibold text-lg mb-6 text-[#4A9371]">Quick Links</h3>
+                    <ul>
+                        <li class="mb-3">
+                            <a href="index.html" class="text-gray-300 transition-all duration-300 hover:text-[#4A9371] hover:pl-2 flex items-center group">
+                                <span class="opacity-0 transform -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                </span>
+                                <span class="ml-1">Home</span>
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="about.html" class="text-gray-300 transition-all duration-300 hover:text-[#4A9371] hover:pl-2 flex items-center group">
+                                <span class="opacity-0 transform -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                </span>
+                                <span class="ml-1">About Us</span>
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="product.html" class="text-gray-300 transition-all duration-300 hover:text-[#4A9371] hover:pl-2 flex items-center group">
+                                <span class="opacity-0 transform -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                </span>
+                                <span class="ml-1">Product</span>
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="gallery.html" class="text-gray-300 transition-all duration-300 hover:text-[#4A9371] hover:pl-2 flex items-center group">
+                                <span class="opacity-0 transform -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                </span>
+                                <span class="ml-1">Gallery</span>
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="e-brochure.html" class="text-gray-300 transition-all duration-300 hover:text-[#4A9371] hover:pl-2 flex items-center group">
+                                <span class="opacity-0 transform -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                </span>
+                                <span class="ml-1">E-Brochure</span>
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="contact.html" class="text-gray-300 transition-all duration-300 hover:text-[#4A9371] hover:pl-2 flex items-center group">
+                                <span class="opacity-0 transform -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                </span>
+                                <span class="ml-1">Contact Us</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="w-full md:w-1/4 mb-10 md:mb-0 md:px-10">
+                    <h3 class="font-semibold text-lg mb-6 text-[#4A9371]">Contact Us</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 group">
+                            <div class="p-2 bg-gray-800 rounded-md transition-all duration-300 group-hover:bg-[#4A9371]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                            </div>
+                            <p class="text-gray-300 transition-all duration-300 group-hover:text-white">123 Luxury Avenue, Suite 1500, Rajkot, GJ</p>
+                        </div>
+                        <div class="flex items-start space-x-3 group">
+                            <div class="p-2 bg-gray-800 rounded-md transition-all duration-300 group-hover:bg-[#4A9371]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2.05 19.5 19.5 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.07-8.63A2 2 0 0 1 3.06 2H6l-1-4-2.12-.41z" /></svg>
+                            </div>
+                            <p class="text-gray-300 transition-all duration-300 group-hover:text-white">+919265187752</p>
+                        </div>
+                        <div class="flex items-start space-x-3 group">
+                            <div class="p-2 bg-gray-800 rounded-md transition-all duration-300 group-hover:bg-[#4A9371]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-10 7L2 7" /></svg>
+                            </div>
+                            <p class="text-gray-300 transition-all duration-300 group-hover:text-white">Info@vixoninternational.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/4 md:px-10">
+                    <h3 class="font-semibold text-lg mb-6 text-[#4A9371]">Follow Us</h3>
+                    <p class="text-gray-300 mb-4">Stay connected with us on social media for the latest updates.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="p-2 bg-gray-800 rounded-full transition-all duration-300 transform hover:bg-[#4A9371] hover:scale-110 hover:rotate-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.5" y1="6.5" y2="6.5" /></svg>
+                        </a>
+                        <a href="#" class="p-2 bg-gray-800 rounded-full transition-all duration-300 transform hover:bg-[#4A9371] hover:scale-110 hover:rotate-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c-.6.2-1.2.6-1.8 1-.6.4-1.2.8-1.8 1.2a12.1 12.1 0 0 1-5.6 1.7c-2.8 0-5.3-.8-7.5-2.2-1.1-.7-2.1-1.6-3-2.6-2.1 1-3.6 2.6-4.7 4.5 1.1-.3 2.1-.5 3.1-.6a7.7 7.7 0 0 0-5.3 2.4c-1.1 1.2-1.9 2.7-2.2 4.3 1.2.1 2.3.2 3.4.4-1.2.9-2.2 2-2.9 3.2-.8 1.4-1.2 3-1.2 4.6 0 1.2.2 2.3.5 3.3 1.1-.6 2.2-1.3 3.3-2 1.3-.8 2.5-1.7 3.6-2.6a12.4 12.4 0 0 1 4.7-2.1c2.2-.4 4.3-.4 6.4 0 2.1.4 4.1 1.2 6 2.2 1.2.6 2.4 1.3 3.4 2 1-.7 1.9-1.5 2.7-2.4 1.1-1.2 1.9-2.7 2.2-4.4a12.2 12.2 0 0 0-5.6-1.7 7.7 7.7 0 0 0 3.3-1.6c1-.6 2-1.3 2.8-2.1z" /></svg>
+                        </a>
+                        <a href="#" class="p-2 bg-gray-800 rounded-full transition-all duration-300 transform hover:bg-[#4A9371] hover:scale-110 hover:rotate-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="relative mt-12 mb-8">
+                <div class="h-px w-full bg-gray-800"></div>
+                <div class="absolute h-px bg-[#4A9371] top-0 left-0 w-0 animate-grow-line"></div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2025 LUXE. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div id="google_translate_element" class="hidden"></div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 1000, once: true });
+
+            // ------------------------------------------
+            // HEADER & FOOTER JAVASCRIPT
+            // ------------------------------------------
+            const header = document.getElementById('main-header');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            let isMenuOpen = false;
+
+            function updateHeaderClasses() {
+                const isScrolled = window.scrollY > 50;
+                const links = document.querySelectorAll('#main-header a');
+
+                if (isScrolled) {
+                    header.classList.add('bg-white/50', 'backdrop-blur-2xl', 'shadow-lg');
+                    header.classList.remove('bg-transparent');
+                    links.forEach(link => { link.classList.add('text-gray-800'); link.classList.remove('text-white'); });
+                    menuIcon.classList.add('text-gray-800'); menuIcon.classList.remove('text-white');
+                    closeIcon.classList.add('text-gray-800'); closeIcon.classList.remove('text-white');
+                } else {
+                    header.classList.remove('bg-white/50', 'backdrop-blur-2xl', 'shadow-lg');
+                    header.classList.add('bg-transparent');
+                    links.forEach(link => { link.classList.add('text-white'); link.classList.remove('text-gray-800'); });
+                    menuIcon.classList.add('text-white'); menuIcon.classList.remove('text-gray-800');
+                    closeIcon.classList.add('text-white'); closeIcon.classList.remove('text-gray-800');
+                }
+            }
+
+            window.addEventListener('scroll', updateHeaderClasses);
+            updateHeaderClasses();
+
+            mobileMenuBtn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('-translate-x-full');
+                    document.body.style.overflow = 'hidden';
+                    menuIcon.classList.add('hidden');
+                    closeIcon.classList.remove('hidden');
+                    const isScrolled = window.scrollY > 50;
+                    mobileMenu.querySelector('.h-full').classList.toggle('bg-white', isScrolled);
+                    mobileMenu.querySelector('.h-full').classList.toggle('bg-black', !isScrolled);
+                    mobileMenu.querySelectorAll('a').forEach(link => {
+                        link.classList.toggle('text-gray-800', isScrolled);
+                        link.classList.toggle('text-white', !isScrolled);
+                    });
+                } else {
+                    mobileMenu.classList.add('-translate-x-full');
+                    document.body.style.overflow = 'unset';
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                }
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    isMenuOpen = false;
+                    mobileMenu.classList.add('-translate-x-full');
+                    document.body.style.overflow = 'unset';
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            const addGoogleTranslateScript = () => {
+                if (!document.querySelector("#google-translate-script")) {
+                    const script = document.createElement("script");
+                    script.id = "google-translate-script";
+                    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateInit";
+                    script.async = true;
+                    document.body.appendChild(script);
+                }
+            };
+            window.googleTranslateInit = () => {
+                new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+                setTimeout(() => { document.body.style.top = "0px"; }, 1000);
+            };
+            const langBtns = [
+                document.getElementById('lang-select-btn-desktop'),
+                document.getElementById('lang-select-btn-mobile')
+            ];
+            langBtns.forEach(btn => {
+                if(btn) { btn.addEventListener('click', addGoogleTranslateScript); }
+            });
+            
+            // ------------------------------------------
+            // PageHeaderAbout JAVASCRIPT
+            // ------------------------------------------
+            const pageHeaderTitle = document.getElementById('page-header-title');
+            const pageHeaderBreadcrumbs = document.getElementById('page-header-breadcrumbs');
+            const pageHeaderLine = document.getElementById('page-header-line');
+            const pageHeaderOverlay = document.getElementById('page-header-overlay');
+            const particleContainer = document.getElementById('particle-container');
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                const size = Math.random() * 15 + 5;
+                const opacity = Math.random() * 0.6 + 0.2;
+                const speed = Math.random() * 20 + 10;
+                particle.className = 'absolute rounded-full bg-gray-300 transform transition-all duration-1000 opacity-0';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.opacity = opacity;
+                particle.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.8)';
+                particle.style.filter = 'blur(1px)';
+                particle.dataset.speed = speed;
+                return particle;
+            }
+
+            const particles = [];
+            for (let i = 0; i < 20; i++) {
+                const particle = createParticle();
+                particleContainer.appendChild(particle);
+                particles.push(particle);
+            }
+
+            setTimeout(() => {
+                pageHeaderTitle.classList.remove('translate-y-10', 'opacity-0');
+                pageHeaderBreadcrumbs.classList.remove('translate-y-10', 'opacity-0');
+                pageHeaderLine.classList.add('w-full');
+                pageHeaderOverlay.classList.remove('opacity-0');
+                particles.forEach(p => p.classList.add('opacity-100'));
+            }, 100);
+
+            setInterval(() => {
+                particles.forEach(p => {
+                    let x = parseFloat(p.style.left) + 0.1 * (parseFloat(p.dataset.speed) / 20);
+                    let y = parseFloat(p.style.top) + 0.05 * (parseFloat(p.dataset.speed) / 20);
+                    p.style.left = `${x % 100}%`;
+                    p.style.top = `${y % 100}%`;
+                });
+            }, 50);
+
+            // ------------------------------------------
+            // CompanyProfile JAVASCRIPT
+            // ------------------------------------------
+            const companyInfo = document.getElementById('company-info');
+            const companyProfileGallery = document.getElementById('company-profile-gallery');
+            const galleryImages = [
+                { url: './assets/images/HomeImg/g1.jpg', alt: "Modern kitchen with tiles countertops", caption: "Premium tiles kitchen installation" },
+                { url: './assets/images/HomeImg/g2.jpg', alt: "Luxury bathroom with stone fixtures", caption: "Elegant bathroom stone solutions" },
+                { url: './assets/images/HomeImg/g3.jpg', alt: "Corporate headquarters with stone facade", caption: "Our Milan headquarters" },
+                { url: './assets/images/HomeImg/g4.jpg', alt: "Stone quarry operations", caption: "Sustainable quarry operations" }
+            ];
+            let activeSlide = 0;
+            const galleryDiv = companyProfileGallery.querySelector('.relative.h-full');
+            const galleryDots = companyProfileGallery.querySelector('.bottom-4');
+
+            function renderGallery() {
+                galleryDiv.innerHTML = '';
+                galleryDots.innerHTML = '';
+
+                galleryImages.forEach((image, index) => {
+                    const slideDiv = document.createElement('div');
+                    slideDiv.className = `absolute inset-0 transition-all duration-1000 ease-in-out ${activeSlide === index ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 translate-x-full scale-90'}`;
+                    slideDiv.innerHTML = `<img src="${image.url}" alt="${image.alt}" class="w-full h-full object-cover" />
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                            <p class="font-medium">${image.caption}</p>
+                        </div>`;
+                    galleryDiv.appendChild(slideDiv);
+                    
+                    const dotBtn = document.createElement('button');
+                    dotBtn.className = `w-3 h-3 rounded-full transition-all ${activeSlide === index ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/80'}`;
+                    dotBtn.setAttribute('aria-label', `View image ${index + 1}`);
+                    dotBtn.addEventListener('click', () => {
+                        activeSlide = index;
+                        renderGallery();
+                    });
+                    galleryDots.appendChild(dotBtn);
+                });
+            }
+
+            const profileObserver = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) {
+                    companyInfo.classList.remove('opacity-0', '-translate-x-10');
+                    companyProfileGallery.classList.remove('opacity-0', 'translate-x-10');
+                    profileObserver.unobserve(entry.target);
+                    setInterval(() => {
+                        activeSlide = (activeSlide + 1) % galleryImages.length;
+                        renderGallery();
+                    }, 5000);
+                }
+            }, { threshold: 0.2 });
+            profileObserver.observe(companyInfo);
+            renderGallery();
+
+            // ------------------------------------------
+            // CompanyTimeline JAVASCRIPT
+            // ------------------------------------------
+            const timelineEvents = document.getElementById('timeline-events');
+            const milestones = [
+                { year: "1995", title: "Founded in Milan", description: "Established with a vision to deliver the world's finest stone products" },
+                { year: "2003", title: "International Expansion", description: "Opened facilities in North America and Asia" },
+                { year: "2010", title: "Sustainability Initiative", description: "Pioneered eco-friendly extraction and production methods" },
+                { year: "2018", title: "Digital Innovation", description: "Launched virtual stone selection technology" },
+                { year: "2023", title: "Carbon Neutral", description: "Achieved carbon neutrality across all operations" }
+            ];
+
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            milestones.forEach((milestone, index) => {
+                const eventDiv = document.createElement('div');
+                eventDiv.className = `flex items-center mb-12 animate-on-scroll opacity-0 ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`;
+                eventDiv.style.animationDelay = `${index * 200}ms`;
+                eventDiv.style.transform = index % 2 === 0 ? 'translateX(-50px)' : 'translateX(50px)';
+                eventDiv.innerHTML = `
+                    <div data-aos="fade-right" class="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-[#4A9371] border-4 border-black shadow-xl flex items-center justify-center">
+                            <span class="text-white font-bold">${milestone.year}</span>
+                        </div>
+                    </div>
+                    <div data-aos="fade-right" class="bg-black p-6 rounded-xl shadow-sm shadow-[#4A9371] w-5/12 ${index % 2 === 0 ? 'lg:mr-auto lg:ml-0' : 'lg:ml-auto lg:mr-0'} relative">
+                        <div class="absolute top-1/2 transform -translate-y-1/2 w-4 h-4 rotate-45 bg-white ${index % 2 === 0 ? 'right-0 translate-x-1/2' : 'left-0 -translate-x-1/2'}"></div>
+                        <h3 class="text-xl font-bold text-gray-200 mb-2">${milestone.title}</h3>
+                        <p class="text-gray-400">${milestone.description}</p>
+                    </div>
+                    <div class="w-5/12"></div>
+                `;
+                timelineEvents.appendChild(eventDiv);
+                timelineObserver.observe(eventDiv);
+            });
+
+            // ------------------------------------------
+            // AboutUs Component JAVASCRIPT
+            // ------------------------------------------
+            const aboutUsFeaturesContainer = document.getElementById('about-us-features');
+            const features = [
+                { title: "Wide Color Selection", description: "From deep mahogany to light oak, find the perfect shade to match your style.", color: "from-amber-400 to-amber-600", icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>` },
+                { title: "Superior Quality & Durability", description: "Crafted from high-grade tiles for long-lasting beauty and strength.", color: "from-emerald-400 to-emerald-600", icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>` },
+                { title: "Eco-Friendly & Sustainable", description: "Responsibly sourced materials for an environmentally conscious choice to design the look.", color: "from-blue-400 to-blue-600", icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>` }
+            ];
+            features.forEach((feature, index) => {
+                const card = document.createElement('div');
+                card.setAttribute('data-aos', 'fade-up');
+                card.className = `bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl`;
+                card.innerHTML = `
+                    <div class="h-3 bg-gradient-to-r ${feature.color}"></div>
+                    <div class="p-8">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.color} text-white flex items-center justify-center mb-6">
+                            ${feature.icon}
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">${feature.title}</h3>
+                        <p class="text-gray-600">${feature.description}</p>
+                    </div>
+                `;
+                aboutUsFeaturesContainer.appendChild(card);
+            });
+
+            // ------------------------------------------
+            // MissionVisionQuality JAVASCRIPT
+            // ------------------------------------------
+            const missionContent = document.getElementById('mission-content');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+
+            const sections = {
+                mission: `
+                    <h3 class="text-3xl font-bold text-green-700 mb-6">Our Mission</h3>
+                    <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                        To transform spaces with nature's finest materials, providing unparalleled quality and craftsmanship 
+                        in every stone we deliver. We aim to exceed expectations through innovation, sustainability, 
+                        and a deep commitment to bringing the timeless beauty of natural stone to modern living spaces.
+                    </p>
+                    <div class="h-64 bg-gradient-to-br from-green-700 to-green-900 rounded-2xl overflow-hidden relative shadow-xl">
+                        <div class="absolute inset-0 bg-black opacity-20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-white text-center px-6">
+                                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                    </svg>
+                                </div>
+                                <h4 class="text-xl font-bold mb-2">Excellence in Every Slab</h4>
+                                <p class="text-sm text-white/80">Setting the industry standard since 1995</p>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                vision: `
+                    <h3 class="text-3xl font-bold text-blue-600 mb-6">Our Vision</h3>
+                    <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                        To be the world's most trusted source of premium natural stone, recognized for our 
+                        dedication to environmental responsibility, design excellence, and customer satisfaction. 
+                        We envision a world where the beauty of nature enhances every architectural space.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-blue-50 rounded-xl p-5 text-center shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                            <div class="text-blue-600 font-bold text-2xl mb-2">2025</div>
+                            <div class="text-gray-700">Carbon Neutral Operations</div>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-5 text-center shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                            <div class="text-blue-600 font-bold text-2xl mb-2">2027</div>
+                            <div class="text-gray-700">Global Design Leadership</div>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-5 text-center shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                            <div class="text-blue-600 font-bold text-2xl mb-2">2030</div>
+                            <div class="text-gray-700">Industry Sustainability Standard</div>
+                        </div>
+                    </div>
+                `,
+                quality: `
+                    <h3 class="text-3xl font-bold text-green-700 mb-6">Our Quality</h3>
+                    <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                        Quality is the cornerstone of our business. Every piece of stone undergoes rigorous 
+                        inspection and meets the highest international standards. Our master craftsmen combine 
+                        traditional techniques with cutting-edge technology to ensure flawless finishes and enduring beauty.
+                    </p>
+                    <div class="relative h-64 rounded-2xl overflow-hidden shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-r from-green-800/80 to-green-600/80"></div>
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full">
+                                <div class="flex justify-between px-8">
+                                    <div class="text-center">
+                                        <div class="text-white text-4xl font-bold mb-2">99.8%</div>
+                                        <div class="text-white/90 text-sm max-w-xs">Quality Inspection Pass Rate</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-white text-4xl font-bold mb-2">100%</div>
+                                        <div class="text-white/90 text-sm max-w-xs">Satisfaction Guarantee</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-white text-4xl font-bold mb-2">25+</div>
+                                        <div class="text-white/90 text-sm max-w-xs">Years of Excellence</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            };
+
+            const qualityFeatures = [
+                { icon: "M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z", title: "Pure Materials", desc: "Sourced from the finest quarries" },
+                { icon: "M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z", title: "Expert Craftsmanship", desc: "Precision in every detail" },
+                { icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", title: "Quality Assurance", desc: "Rigorous testing standards" },
+                { icon: "M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9", title: "Global Standards", desc: "Excellence recognized worldwide" }
+            ];
+
+            function renderMissionContent(section) {
+                missionContent.innerHTML = sections[section];
+                
+                const featureContainer = document.getElementById('quality-features');
+                featureContainer.innerHTML = '';
+                qualityFeatures.forEach((feature, index) => {
+                    const card = document.createElement('div');
+                    card.setAttribute('data-aos', 'fade-up');
+                    card.className = `animate-on-scroll bg-white/50 backdrop-blur-3xl p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 opacity-0 translate-y-8 flex flex-col items-center text-center`;
+                    card.style.transitionDelay = `${index * 150}ms`;
+                    card.innerHTML = `
+                        <div class="w-16 h-16 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-4 shadow-inner">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="${feature.icon}" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${feature.title}</h3>
+                        <p class="text-gray-800">${feature.desc}</p>
+                    `;
+                    featureContainer.appendChild(card);
+                    new IntersectionObserver(([entry]) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animate-in');
+                        }
+                    }, { threshold: 0.2 }).observe(card);
+                });
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('bg-white/80', 'backdrop-blur-3xl', 'text-gray-800', 'shadow-md');
+                        btn.classList.add('bg-transparent', 'text-gray-500', 'hover:text-gray-700');
+                    });
+                    button.classList.add('bg-white/80', 'backdrop-blur-3xl', 'text-gray-800', 'shadow-md');
+                    button.classList.remove('bg-transparent', 'text-gray-500', 'hover:text-gray-700');
+                    renderMissionContent(button.dataset.section);
+                });
+            });
+
+            renderMissionContent('mission');
+
+            // ------------------------------------------
+            // MarbleFlooringComponent JAVASCRIPT
+            // ------------------------------------------
+            const products = [
+                { name: "Laminated Flooring", description: "A stylish and cost-effective option with a natural wood-like appeal.", image: './assets/images/AboutImg/fllor (1) (1).jpg', color: "bg-amber-50" },
+                { name: "Carpet & Rugs", description: "Soft, luxurious, and available in various textures and patterns.", image: './assets/images/AboutImg/fllor (5) (1).jpg', color: "bg-emerald-50" },
+                { name: "Vinyl Flooring", description: "Waterproof and resilient, perfect for modern interiors.", image: './assets/images/AboutImg/fllor (4) (1).jpg', color: "bg-sky-50" },
+                { name: "Industrial Flooring", description: "High-performance solutions built for durability and safety.", image: './assets/images/AboutImg/fllor (3) (1).jpg', color: "bg-purple-50" },
+                { name: "Wood Flooring", description: "Timeless and elegant, adding warmth and character to any space.", image: './assets/images/AboutImg/fllor (2) (1).jpg', color: "bg-orange-50" },
+                { name: "Oak Flooring", description: "A premium choice known for its strength, unique grain, and classic charm.", image: './assets/images/AboutImg/fllor (6) (1).jpg', color: "bg-rose-50" }
+            ];
+            let activeFlooringTab = 0;
+            const productNav = document.getElementById('product-nav');
+            const productPreview = document.getElementById('product-preview');
+            const flooringHeader = document.getElementById('flooring-header');
+            const flooringCta = document.getElementById('flooring-cta');
+
+            const flooringObserver = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) {
+                    flooringHeader.classList.remove('translate-y-10', 'opacity-0');
+                    flooringCta.classList.remove('translate-y-10', 'opacity-0');
+                    flooringObserver.unobserve(entry.target);
+                }
+            }, { threshold: 0.1 });
+            flooringObserver.observe(flooringHeader);
+
+            function renderFlooringContent() {
+                productNav.innerHTML = '';
+                productPreview.innerHTML = '';
+
+                products.forEach((product, index) => {
+                    const navButton = document.createElement('button');
+                    navButton.className = `flex items-center py-4 px-4 text-left border-l-4 transition-all duration-300 group ${activeFlooringTab === index ? "border-green-600 bg-green-50 text-green-800" : "border-transparent hover:bg-gray-50 text-gray-700"}`;
+                    navButton.innerHTML = `
+                        <div class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mr-3 ${activeFlooringTab === index ? "bg-green-600 text-white" : "bg-gray-200 text-gray-500 group-hover:bg-gray-300"}">
+                            ${activeFlooringTab === index ? `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><polyline points="20 6 9 17 4 12"/></svg>` : `<span class="text-xs">${index + 1}</span>`}
+                        </div>
+                        <span class="font-medium">${product.name}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto transform transition-transform duration-300 ${activeFlooringTab === index ? "text-green-600 rotate-90" : "opacity-50 group-hover:opacity-100 rotate-0"}"><path d="m9 18 6-6-6-6"/></svg>
+                    `;
+                    navButton.addEventListener('click', () => {
+                        activeFlooringTab = index;
+                        renderFlooringContent();
+                    });
+                    productNav.appendChild(navButton);
+                    
+                    const previewDiv = document.createElement('div');
+                    previewDiv.className = `h-full transition-all duration-700 transform ${activeFlooringTab === index ? "opacity-100 translate-x-0" : "opacity-0 absolute -translate-x-full"}`;
+                    previewDiv.style.display = activeFlooringTab === index ? "block" : "none";
+                    previewDiv.innerHTML = `
+                        <div class="flex flex-col h-full ${product.color}">
+                            <div class="relative overflow-hidden">
+                                <img src="${product.image}" alt="${product.name}" class="w-full object-cover h-64 transform transition-transform duration-700 hover:scale-105" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                                    <h3 class="text-white text-2xl font-bold p-6">${product.name}</h3>
+                                </div>
+                            </div>
+                            <div class="p-6 flex-grow">
+                                <p class="text-gray-700 mb-6">${product.description}</p>
+                                <div class="flex items-center text-green-600 font-medium group cursor-pointer">
+                                    <span>View Details</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    productPreview.appendChild(previewDiv);
+                });
+            }
+            renderFlooringContent();
+
+            // Set up a basic auto-cycle for the flooring tabs
+            setInterval(() => {
+                activeFlooringTab = (activeFlooringTab + 1) % products.length;
+                renderFlooringContent();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
